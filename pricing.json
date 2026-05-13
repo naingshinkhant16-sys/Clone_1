@@ -1,0 +1,14 @@
+{
+  "mapTypes": [
+    { "id": "yangon_city", "name": "Yangon City Map", "basePrice": 312000 },
+    { "id": "myanmar_country", "name": "Myanmar Country Map", "basePrice": 104000 },
+    { "id": "mandalay_city", "name": "Mandalay City Map", "basePrice": 312000 },
+    { "id": "yangon_region", "name": "Yangon Region Map", "basePrice": 78000 }
+  ],
+  "formats": [
+    { "id": "vinyl_large", "name": "Vinyl (4' x 6')", "multiplier": 1.0 },
+    { "id": "vinyl_medium", "name": "Vinyl (2' x 4')", "multiplier": 0.5 },
+    { "id": "soft_copy_pdf", "name": "Soft Copy PDF", "multiplier": 0.8 },
+    { "id": "soft_copy_jpg", "name": "Soft Copy JPG", "multiplier": 0.4 }
+  ]
+}

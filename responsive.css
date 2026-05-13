@@ -1,0 +1,62 @@
+/* Custom Responsive Adjustments */
+
+@media (max-width: 640px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (min-width: 1920px) {
+    .container {
+        max-width: 1600px;
+    }
+}
+
+/* Mobile Menu Link Hover */
+.mobile-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.mobile-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #2563EB;
+    transition: width 0.3s ease;
+}
+
+.mobile-link:hover::after {
+    width: 100%;
+}
+
+/* Map Popup Customization */
+.leaflet-popup-content-wrapper {
+    border-radius: 12px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.leaflet-popup-content {
+    margin: 0;
+    width: 250px !important;
+}
+
+.popup-card {
+    padding: 15px;
+}
+
+.popup-card h3 {
+    margin: 0 0 5px 0;
+    color: #0B1F3A;
+    font-weight: bold;
+}
+
+.popup-card p {
+    margin: 0;
+    color: #334155;
+    font-size: 0.9rem;
+}

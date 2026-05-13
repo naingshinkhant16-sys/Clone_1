@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPS Map | Precision Cartography & GIS Services in Myanmar</title>
+    <meta name="description" content="Professional GIS mapping and cartography services in Myanmar. High-quality city maps, administrative maps, and spatial data solutions since 1995.">
+    <meta name="keywords" content="GIS Myanmar, Map Printing Yangon, Digital Mapping Myanmar, DPS Map, Yangon City Map, Myanmar Administrative Maps">
+    <meta property="og:title" content="DPS Map | Precision Cartography & GIS Services">
+    <meta property="og:description" content="Professional GIS mapping and cartography services in Myanmar.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0B1F3A',
+                        slate: '#334155',
+                        accent: '#2563EB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Myanmar', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="bg-white text-slate antialiased">
+    <!-- Header / Navbar -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent">
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center text-white font-bold text-xl">D</div>
+                <div class="hidden md:block">
+                    <span class="text-white font-bold text-xl block leading-none">DPS Map</span>
+                    <span class="text-white/70 text-xs uppercase tracking-widest">Precision Cartography</span>
+                </div>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <ul class="hidden lg:flex items-center space-x-8 text-white font-medium">
+                <li><a href="#home" class="hover:text-accent transition-colors">ပင်မစာမျက်နှာ</a></li>
+                <li><a href="#maps" class="hover:text-accent transition-colors">မြေပုံများ</a></li>
+                <li><a href="#services" class="hover:text-accent transition-colors">ဝန်ဆောင်မှုများ</a></li>
+                <li><a href="#calculator" class="hover:text-accent transition-colors">တွက်ချက်ရန်</a></li>
+                <li><a href="#contact" class="hover:text-accent transition-colors">ဆက်သွယ်ရန်</a></li>
+            </ul>
+            
+            <div class="flex items-center space-x-4">
+                <div class="hidden sm:flex items-center bg-white/10 rounded-full px-3 py-1 border border-white/20">
+                    <button class="text-xs text-white px-2 py-1 rounded-full bg-accent">MY</button>
+                    <button class="text-xs text-white/70 px-2 py-1 rounded-full hover:text-white">EN</button>
+                </div>
+                <button id="mobile-menu-btn" class="lg:hidden text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+                <a href="#contact" class="hidden md:block bg-accent hover:bg-blue-700 text-white px-6 py-2 rounded-full font-semibold transition-all">
+                    ယခုဝယ်ရန်
+                </a>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="fixed inset-0 bg-navy z-40 flex flex-col items-center justify-center space-y-8 text-2xl text-white transform translate-x-full transition-transform duration-300 lg:hidden">
+            <button id="close-menu-btn" class="absolute top-6 right-6">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <a href="#home" class="mobile-link">ပင်မစာမျက်နှာ</a>
+            <a href="#maps" class="mobile-link">မြေပုံများ</a>
+            <a href="#services" class="mobile-link">ဝန်ဆောင်မှုများ</a>
+            <a href="#calculator" class="mobile-link">တွက်ချက်ရန်</a>
+            <a href="#contact" class="mobile-link">ဆက်သွယ်ရန်</a>
+            <div class="flex space-x-4 mt-8">
+                <button class="text-lg bg-accent px-4 py-2 rounded-lg">MY</button>
+                <button class="text-lg border border-white/20 px-4 py-2 rounded-lg">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden bg-navy">
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/60 to-navy z-10"></div>
+                <!-- Placeholder for Hero Image/Animation -->
+                <div class="w-full h-full bg-[url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-40"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 relative z-20 text-center">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                    မြန်မာပြည် မြေပုံ နှင့် <br>
+                    <span class="text-accent">GIS ဝန်ဆောင်မှုများ</span>
+                </h1>
+                <p class="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto">
+                    ၁၉၉၅ ခုနှစ်မှစ၍ တိကျသော မြေပုံရေးဆွဲခြင်းနှင့် အရည်အသွေးမြင့် GIS အချက်အလက်များကို ထောက်ပံ့ပေးနေပါသည်။
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#maps" class="w-full sm:w-auto bg-accent hover:bg-blue-700 text-white px-8 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105">
+                        မြေပုံများကြည့်ရန်
+                    </a>
+                    <a href="#services" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/30 px-8 py-4 rounded-full font-bold text-lg backdrop-blur-sm transition-all">
+                        ဝန်ဆောင်မှုများ
+                    </a>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white/50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- Interactive Map Section -->
+        <section id="maps" class="py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16 fade-in-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-navy mb-4">အပြန်အလှန်အကျိုးပြု မြေပုံ</h2>
+                    <p class="text-slate/70 max-w-2xl mx-auto">မြန်မာနိုင်ငံတစ်ဝှမ်းရှိ ကျွန်ုပ်တို့၏ မြေပုံအချက်အလက်များကို အသေးစိတ်လေ့လာနိုင်ပါသည်။</p>
+                </div>
+                
+                <div class="rounded-2xl overflow-hidden shadow-2xl border border-slate/10 h-[600px] fade-in-up" id="map-container">
+                    <!-- Leaflet Map will be initialized here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 bg-slate-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16 fade-in-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-navy mb-4">ကျွန်ုပ်တို့၏ ဝန်ဆောင်မှုများ</h2>
+                    <p class="text-slate/70 max-w-2xl mx-auto">ကျွမ်းကျင်ပညာရှင်များမှ အကောင်းဆုံး GIS နှင့် မြေပုံဝန်ဆောင်မှုများကို ပေးအပ်နေပါသည်။</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Service Card 1 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all border border-slate-100 group fade-in-up">
+                        <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-white transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A2 2 0 013 15.482V6.518a2 2 0 011.553-1.943L9 2l5.447 2.724A2 2 0 0116 6.518v8.964a2 2 0 01-1.553 1.943L9 20z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy mb-3">Map Plotting</h3>
+                        <p class="text-slate/70 text-sm leading-relaxed">အရည်အသွေးမြင့် မြေပုံများကို စိတ်ကြိုက်အရွယ်အစားများဖြင့် ထုတ်ဝေပေးပါသည်။</p>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all border border-slate-100 group fade-in-up">
+                        <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-white transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy mb-3">GIS Consulting</h3>
+                        <p class="text-slate/70 text-sm leading-relaxed">GIS နည်းပညာဆိုင်ရာ အကြံပေးခြင်းနှင့် သင်တန်းများကို ပေးအပ်ပါသည်။</p>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all border border-slate-100 group fade-in-up">
+                        <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-white transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy mb-3">GPS Tracking</h3>
+                        <p class="text-slate/70 text-sm leading-relaxed">ယာဉ်အုပ်စုများကို အချိန်နှင့်တပြေးညီ စောင့်ကြည့်နိုင်သော GPS စနစ်များ။</p>
+                    </div>
+
+                    <!-- Service Card 4 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all border border-slate-100 group fade-in-up">
+                        <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-white transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy mb-3">Spatial Database</h3>
+                        <p class="text-slate/70 text-sm leading-relaxed">အချက်အလက်များကို စနစ်တကျ သိမ်းဆည်းနိုင်သော Database ဝန်ဆောင်မှုများ။</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Calculator Section -->
+        <section id="calculator" class="py-24 bg-navy text-white">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2 fade-in-up">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6">ဈေးနှုန်းတွက်ချက်ရန်</h2>
+                        <p class="text-white/70 mb-8">သင်လိုအပ်သော မြေပုံအမျိုးအစားနှင့် ပုံစံကို ရွေးချယ်ပြီး ခန့်မှန်းခြေဈေးနှုန်းကို ချက်ချင်းတွက်ချက်နိုင်ပါသည်။</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center text-accent">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">တိကျသောဈေးနှုန်း</h4>
+                                    <p class="text-sm text-white/60">နောက်ဆုံးပေါ် ဈေးနှုန်းများအတိုင်း တွက်ချက်ပေးပါသည်။</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center text-accent">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">အမြန်နှုန်း</h4>
+                                    <p class="text-sm text-white/60">စက္ကန့်ပိုင်းအတွင်း ရလဒ်ကို သိရှိနိုင်ပါသည်။</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-1/2 w-full fade-in-up">
+                        <div class="glass-card-dark p-8 md:p-12">
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-white/70 mb-2">မြေပုံအမျိုးအစား ရွေးချယ်ပါ</label>
+                                    <select id="map-type" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors">
+                                        <!-- Options populated by JS -->
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-white/70 mb-2">ပုံစံ (Format) ရွေးချယ်ပါ</label>
+                                    <select id="format-type" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors">
+                                        <!-- Options populated by JS -->
+                                    </select>
+                                </div>
+                                
+                                <div class="pt-6 border-t border-white/10">
+                                    <div class="flex justify-between items-end">
+                                        <span class="text-white/70">စုစုပေါင်း ကျသင့်ငွေ</span>
+                                        <div class="text-right">
+                                            <span id="total-price" class="text-4xl font-bold text-accent">0</span>
+                                            <span class="text-xl font-bold text-accent ml-1">MMK</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button class="w-full bg-accent hover:bg-blue-700 text-white py-4 rounded-xl font-bold text-lg transition-all shadow-lg shadow-accent/20">
+                                    ယခုမှာယူမည်
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Showcase Section -->
+        <section class="py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16 fade-in-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-navy mb-4">ကျွန်ုပ်တို့၏ ဖောက်သည်များ</h2>
+                    <p class="text-slate/70">အစိုးရဌာနများ၊ NGO များနှင့် ပုဂ္ဂလိကလုပ်ငန်းပေါင်းများစွာမှ ယုံကြည်အားကိုးကြပါသည်။</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="flex justify-center fade-in-up"><img src="https://via.placeholder.com/150x80?text=Client+1" alt="Client 1" class="h-12 object-contain"></div>
+                    <div class="flex justify-center fade-in-up"><img src="https://via.placeholder.com/150x80?text=Client+2" alt="Client 2" class="h-12 object-contain"></div>
+                    <div class="flex justify-center fade-in-up"><img src="https://via.placeholder.com/150x80?text=Client+3" alt="Client 3" class="h-12 object-contain"></div>
+                    <div class="flex justify-center fade-in-up"><img src="https://via.placeholder.com/150x80?text=Client+4" alt="Client 4" class="h-12 object-contain"></div>
+                    <div class="flex justify-center fade-in-up"><img src="https://via.placeholder.com/150x80?text=Client+5" alt="Client 5" class="h-12 object-contain"></div>
+                    <div class="flex justify-center fade-in-up"><img src="https://via.placeholder.com/150x80?text=Client+6" alt="Client 6" class="h-12 object-contain"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-slate-50">
+            <div class="container mx-auto px-4">
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row">
+                    <div class="lg:w-1/2 p-8 md:p-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-navy mb-8">ဆက်သွယ်ရန်</h2>
+                        
+                        <form class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate/70 mb-2">အမည်</label>
+                                    <input type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-accent transition-colors" placeholder="သင့်အမည်">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate/70 mb-2">ဖုန်းနံပါတ်</label>
+                                    <input type="tel" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-accent transition-colors" placeholder="၀၉xxxxxxxxx">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate/70 mb-2">အီးမေးလ်</label>
+                                <input type="email" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-accent transition-colors" placeholder="example@mail.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate/70 mb-2">မက်ဆေ့ချ်</label>
+                                <textarea rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-accent transition-colors" placeholder="သင်သိလိုသည်များကို ရေးသားပါ"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-accent hover:bg-blue-700 text-white py-4 rounded-xl font-bold text-lg transition-all">
+                                ပေးပို့မည်
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:w-1/2 bg-navy p-8 md:p-16 text-white">
+                        <h3 class="text-2xl font-bold mb-8">ရုံးခန်းလိပ်စာ</h3>
+                        
+                        <div class="space-y-8">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-accent shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                                <p class="text-white/80">Rm:307, Yae Kyaw Complex, Yae Kyaw Road, Pazundaung Township, Yangon, Myanmar.</p>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-accent shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-white/80">+95(09) 774204020</p>
+                                    <p class="text-white/80">+95(09) 775204020</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-accent shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <p class="text-white/80">dpsmap@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-12 pt-12 border-t border-white/10">
+                            <h4 class="font-bold mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent transition-colors">FB</a>
+                                <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent transition-colors">VB</a>
+                                <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent transition-colors">LN</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy py-12 border-t border-white/5">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-6">
+                <div class="w-8 h-8 bg-accent rounded flex items-center justify-center text-white font-bold">D</div>
+                <span class="text-white font-bold text-lg">DPS Map</span>
+            </div>
+            <p class="text-white/50 text-sm">© 2026 DPS Map Precision Cartography. All rights reserved.</p>
+            <div class="flex justify-center space-x-6 mt-6 text-white/50 text-xs">
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                <a href="#" class="hover:text-white transition-colors">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
